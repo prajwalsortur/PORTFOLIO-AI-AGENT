@@ -1210,3 +1210,106 @@ main:has(.ai-agent-panel) .ai-agent-button {
   color: #ffffff;
   box-shadow: 0 0 8px rgba(255, 79, 139, 0.35);
 }
+
+
+/* =================================
+   NEW HERO DESIGN
+================================= */
+
+/* Center the Hero content */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  text-align: center;
+}
+
+/* Rounded typography */
+.hero .hero-title,
+.hero .hero-greeting,
+.hero .hero-subtitle {
+  font-family: 'Nunito', 'Trebuchet MS', sans-serif;
+}
+
+/* Main name */
+.hero .hero-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  margin: 15px auto;
+  text-shadow: none;
+  transform: translateY(-8px);
+}
+
+/* Individual animated letters */
+.hero-letter {
+  display: inline-block;
+  color: #ffffff;
+  -webkit-text-stroke: 1px #d4af37;
+ text-shadow:
+  0 0 4px rgba(255, 190, 50, 0.8),
+  0 0 10px rgba(255, 170, 0, 0.5);
+  will-change: transform, opacity;
+}
+
+.hero-space {
+  width: 0.35em;
+}
+
+/* Subtitle */
+.hero .hero-subtitle {
+  color: #ffffff;
+  font-size: clamp(1rem, 2vw, 1.5rem) !important;
+  line-height: 1.6;
+  text-align: center;
+  margin: 0;
+}
+
+/* Greeting */
+.hero .hero-greeting {
+  color: #ffffff;
+  text-align: center;
+  margin: 0;
+}
+/* Keep content centered on smaller screens */
+@media (max-width: 600px) {
+  .hero-content {
+    padding: 30px 15px;
+  }
+
+  .hero .hero-title {
+    font-size: clamp(2rem, 9vw, 3.5rem);
+    letter-spacing: 1px;
+    margin: 0;
+  }
+}
+
+/* Hide scrollbar but preserve scrolling */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}

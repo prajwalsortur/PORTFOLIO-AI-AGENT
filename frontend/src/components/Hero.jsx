@@ -6,32 +6,63 @@ function Hero() {
   useEffect(() => {
     const timeline = gsap.timeline()
 
-    timeline
-      .fromTo(
-        '.hero-greeting',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }
+    // All letters fall vertically from above and bounce into position
+    const animateLetters = (selector) => {
+      timeline.fromTo(
+        selector,
+        {
+          y: -window.innerHeight,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.1,
+          stagger: {
+          each: 0.045,
+          from: 'random',
+},
+          ease: 'bounce.out',
+        }
       )
-      .fromTo(
-        '.hero-title',
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, duration: 1, ease: 'power3.out' },
-        '-=0.3'
-      )
-      .fromTo(
-        '.hero-subtitle',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
-        '-=0.5'
-      )
-      .fromTo(
-        '.hero-buttons',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' },
-        '-=0.3'
-      )
+    }
 
-    gsap.to('.hero-background', {
+    // Animation sequence
+    animateLetters('.hero-greeting .hero-letter')
+    animateLetters('.hero-title .hero-letter')
+    timeline.fromTo(
+  '.hero-subtitle-word',
+  {
+    y: -window.innerHeight,
+    opacity: 0,
+  },
+  {
+    y: 0,
+    opacity: 1,
+    duration: 1.1,
+    stagger: {
+      each: 0.25,
+      from: 'random',
+    },
+    ease: 'bounce.out',
+  }
+)
+    
+
+    // Buttons appear after all letters settle
+    timeline.fromTo(
+      '.hero-buttons',
+      { opacity: 0, y: 40 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'back.out(1.7)',
+      }
+    )
+
+    // Existing background animation
+    const backgroundAnimation = gsap.to('.hero-background', {
       scale: 1.08,
       duration: 8,
       repeat: -1,
@@ -41,24 +72,44 @@ function Hero() {
 
     return () => {
       timeline.kill()
-      gsap.killTweensOf('.hero-background')
+      backgroundAnimation.kill()
     }
   }, [])
 
+  const renderLetters = (text) =>
+    Array.from(text).map((letter, index) => (
+      <span
+        key={index}
+        className={letter === ' ' ? 'hero-letter hero-space' : 'hero-letter'}
+        aria-hidden="true"
+      >
+        {letter === ' ' ? '\u00A0' : letter}
+      </span>
+    ))
+
+  const subtitle =
+    'AI/ML Engineer | Data Science | Generative AI & LLM Applications'
+
   return (
     <section className="hero">
-  <div className="hero-background" />
-
-      {/* Provides subtle contrast while preserving the image colors. */}
+      <div className="hero-background" />
       <div className="hero-overlay" />
 
       <div className="hero-content">
-        <p className="hero-greeting">W E L C O M E !</p>
+        <p className="hero-greeting" aria-label="WELCOME!">
+          {renderLetters('WELCOME!')}
+        </p>
 
-        <h1 className="hero-title">PRAJWAL SORTUR</h1>
+        <h1 className="hero-title" aria-label="PRAJWAL SORTUR">
+          {renderLetters('PRAJWAL SORTUR')}
+        </h1>
 
         <h2 className="hero-subtitle">
-          AI/ML Engineer | Data Science | Generative AI &amp; LLM Applications
+        {subtitle.split(' ').map((word, index) => (
+        <span className="hero-subtitle-word" key={index}>
+        {word}{' '}
+        </span>
+        ))}
         </h2>
 
         <div className="hero-buttons">
