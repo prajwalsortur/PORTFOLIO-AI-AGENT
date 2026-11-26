@@ -1,4 +1,38 @@
+
+import GooeyNav from './GooeyNav'
+
 function Navbar() {
+  const items = [
+  { label: 'Home', href: '#' },
+  { label: 'About', href: '#' },
+  { label: 'Skills', href: '#' },
+  { label: 'Projects', href: '#' },
+  { label: 'Experience', href: '#' },
+  { label: 'Contact', href: '#' },
+  { label: 'CV', href: '#' },
+]
+
+  const handleNavigation = (index, item) => {
+    if (item.label === 'CV') {
+      window.open('/Prajwal_Sortur_CV.pdf', '_blank')
+      return
+    }
+
+    if (item.label === 'Home') {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      })
+      return
+    }
+
+    const section = document.getElementById(item.label.toLowerCase())
+
+    section?.scrollIntoView({
+      behavior: 'smooth',
+    })
+  }
+
   return (
     <nav className="navbar">
       <div
@@ -15,56 +49,25 @@ function Navbar() {
         PRAJWAL
       </div>
 
-      <div className="navbar-links">
-        <button onClick={() => {
-          document.getElementById('about')?.scrollIntoView({
-            behavior: 'smooth',
-          })
-        }}>
-          About
-        </button>
-
-        <button onClick={() => {
-          document.getElementById('skills')?.scrollIntoView({
-            behavior: 'smooth',
-          })
-        }}>
-          Skills
-        </button>
-
-        <button onClick={() => {
-          document.getElementById('projects')?.scrollIntoView({
-            behavior: 'smooth',
-          })
-        }}>
-          Projects
-        </button>
-
-        <button onClick={() => {
-          document.getElementById('experience')?.scrollIntoView({
-            behavior: 'smooth',
-          })
-        }}>
-          Experience
-        </button>
-
-        <button onClick={() => {
-          document.getElementById('contact')?.scrollIntoView({
-            behavior: 'smooth',
-          })
-        }}>
-          Contact
-        </button>
-
-        <button onClick={() => {
-          window.open('/Prajwal_Sortur_CV.pdf', '_blank')
-        }}>
-          CV
-        </button>
-      </div>
+      <GooeyNav
+        items={items}
+        initialActiveIndex={0}
+        theme="dark"
+        color="#00AEBB"
+        activeTextColor="#031211"
+        size="md"
+        frame
+        particleCount={15}
+        spread={56}
+        animationTime={600}
+        timeVariance={300}
+        gooeyness={0.5}
+        wobble={0.5}
+        hoverEffect
+        onChange={handleNavigation}
+      />
     </nav>
   )
 }
 
 export default Navbar
-
