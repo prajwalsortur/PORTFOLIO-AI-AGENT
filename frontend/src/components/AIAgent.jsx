@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import ReactMarkdown from 'react-markdown'
 import portfolioData from '../portfolioData'
+import SpecularButton from '../component/SpecularButton'
 
 function AIAgent() {
   const recognitionRef = useRef(null)
@@ -457,13 +458,28 @@ if (
 
   return (
     <>
-      <button
-        className="ai-agent-button"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label="Open AI assistant"
-      >
-        &#10024; AI
-      </button>
+      <SpecularButton
+  className="ai-agent-button"
+  size="md"
+  radius={16}
+  tint="#ffffff"
+  tintOpacity={0.04}
+  textColor="#f5f5f5"
+  lineColor="#e5e7eb"
+  baseColor="#52565b"
+  intensity={1}
+  idleIntensity={0.35}
+  shineSize={10}
+  shineFade={34}
+  thickness={1.2}
+  glow={1}
+  followMouse
+  proximity={250}
+  onClick={() => setIsOpen(!isOpen)}
+  aria-label="Open AI assistant"
+>
+  ✦ AI Assistant
+</SpecularButton>
 
       {isOpen && (
         <div className="ai-agent-panel">

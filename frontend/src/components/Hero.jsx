@@ -1,6 +1,7 @@
 
 import { useEffect } from 'react'
 import gsap from 'gsap'
+import SpecularButton from '../component/SpecularButton'
 
 function Hero() {
   useEffect(() => {
@@ -30,26 +31,7 @@ function Hero() {
     // Animation sequence
     animateLetters('.hero-greeting .hero-letter')
     animateLetters('.hero-title .hero-letter')
-    timeline.fromTo(
-  '.hero-subtitle-word',
-  {
-    y: -window.innerHeight,
-    opacity: 0,
-  },
-  {
-    y: 0,
-    opacity: 1,
-    duration: 1.1,
-    stagger: {
-      each: 0.25,
-      from: 'random',
-    },
-    ease: 'bounce.out',
-  }
-)
-    
-
-    // Buttons appear after all letters settle
+// Buttons appear after all letters settle
     timeline.fromTo(
       '.hero-buttons',
       { opacity: 0, y: 40 },
@@ -105,33 +87,61 @@ function Hero() {
         </h1>
 
         <h2 className="hero-subtitle">
-        {subtitle.split(' ').map((word, index) => (
-        <span className="hero-subtitle-word" key={index}>
-        {word}{' '}
-        </span>
-        ))}
+        {subtitle}
         </h2>
 
         <div className="hero-buttons">
-          <button
-            onClick={() =>
-              document.getElementById('projects')?.scrollIntoView({
-                behavior: 'smooth',
-              })
-            }
-          >
-            Explore My Work
-          </button>
+  <SpecularButton
+    className="hero-action-button"
+    size="md"
+    radius={16}
+    tint="#ffffff"
+    tintOpacity={0.04}
+    textColor="#f5f5f5"
+    lineColor="#e5e7eb"
+    baseColor="#52565b"
+    intensity={1}
+    idleIntensity={0.35}
+    shineSize={10}
+      shineFade={34}
+      proximity={250}
+    onClick={() =>
+      document.getElementById('projects')?.scrollIntoView({
+        behavior: 'smooth',
+      })
+    }
+  >
+    Explore My Work
+  </SpecularButton>
 
-          <button
-            onClick={() => window.open('/Prajwal_Sortur_CV.pdf', '_blank')}
-          >
-            View CV
-          </button>
-        </div>
+  <SpecularButton
+    className="hero-action-button"
+    size="md"
+    radius={16}
+    tint="#ffffff"
+    tintOpacity={0.04}
+    textColor="#f5f5f5"
+    lineColor="#e5e7eb"
+    baseColor="#52565b"
+    intensity={1}
+    idleIntensity={0.35}
+    shineSize={10}
+      shineFade={34}
+      proximity={250}
+    onClick={() => window.open('/Prajwal_Sortur_CV.pdf', '_blank')}
+  >
+    View CV
+  </SpecularButton>
+</div>
       </div>
     </section>
   )
 }
 
 export default Hero
+
+
+
+
+
+

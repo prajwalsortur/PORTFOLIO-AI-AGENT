@@ -141,7 +141,7 @@ p {
 .hero-background {
   position: absolute;
   inset: 0;
-  background-color: #000000;
+  background-color: transparent;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -1309,3 +1309,165 @@ html {
 html::-webkit-scrollbar {
   display: none;
 }
+
+/* Keep the AI Assistant button fixed in the bottom-right corner */
+button.specular-button.ai-agent-button {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 2000;
+}
+
+/* Prevent the AI Assistant button from stretching vertically */
+button.specular-button.ai-agent-button {
+  top: auto;
+  height: auto;
+  min-height: 0;
+}
+
+/* Hide the floating launcher while the AI chat is open */
+main:has(.ai-agent-panel) button.specular-button.ai-agent-button {
+  display: none;
+}
+
+/* =====================================
+   AI ASSISTANT - SILVER METALLIC THEME
+   ===================================== */
+
+.ai-agent-button {
+  border-color: #c0c0c0;
+  color: #f5f5f5;
+  background: rgba(20, 22, 25, 0.9);
+  box-shadow:
+    0 0 10px rgba(192, 192, 192, 0.25),
+    0 0 25px rgba(229, 231, 235, 0.12);
+}
+
+.ai-agent-button:hover {
+  background: rgba(192, 192, 192, 0.18);
+  box-shadow:
+    0 0 15px rgba(229, 231, 235, 0.5),
+    0 0 35px rgba(192, 192, 192, 0.25);
+}
+
+.ai-agent-panel {
+  background: rgba(12, 14, 17, 0.96);
+  border: 1px solid rgba(192, 192, 192, 0.55);
+  box-shadow:
+    0 0 15px rgba(192, 192, 192, 0.18),
+    0 0 40px rgba(229, 231, 235, 0.08);
+}
+
+.ai-agent-header {
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid rgba(192, 192, 192, 0.2);
+}
+
+.ai-agent-close {
+  color: #e5e7eb;
+}
+
+.ai-agent-body {
+  background: #0a0c0f;
+}
+
+.ai-message-assistant {
+  background: rgba(192, 192, 192, 0.09);
+  border: 1px solid rgba(192, 192, 192, 0.15);
+}
+
+.ai-message-user {
+  background: rgba(192, 192, 192, 0.16);
+  border: 1px solid rgba(192, 192, 192, 0.35);
+}
+
+.ai-agent-input-area {
+  border-top: 1px solid rgba(192, 192, 192, 0.2);
+}
+
+.ai-agent-input-area input:focus {
+  border-color: #c0c0c0;
+}
+
+.ai-agent-input-area button {
+  border-color: rgba(192, 192, 192, 0.6);
+  color: #e5e7eb;
+}
+
+.ai-agent-input-area button:hover {
+  background: rgba(192, 192, 192, 0.2);
+}
+
+
+/* AI Assistant - Compact Desktop Panel */
+.ai-agent-panel {
+  position: fixed;
+  top: auto;
+  left: auto;
+  right: 24px;
+  bottom: 24px;
+  width: 420px;
+  height: 560px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 48px);
+  box-sizing: border-box;
+}
+
+/* AI Assistant - Mobile Panel */
+@media (max-width: 768px) {
+  .ai-agent-panel {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    height: min(560px, 75vh);
+    max-width: none;
+    max-height: calc(100vh - 24px);
+  }
+}
+
+
+/* Remove old layout changes when AI Assistant is open */
+main:has(.ai-agent-panel) {
+  width: 100%;
+  margin-right: 0;
+  border-right: none;
+}
+
+/* Keep the chat panel at the intended desktop width */
+main:has(.ai-agent-panel) > .ai-agent-panel {
+  width: 420px;
+}
+
+/* Keep the launcher hidden while chat is open */
+main:has(.ai-agent-panel) .ai-agent-button {
+  display: none;
+}
+
+
+/* Keep AI Assistant above all portfolio sections */
+.ai-agent-panel {
+  z-index: 3000;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+
+/* Hide scrollbar but preserve mouse-wheel scrolling */
+.ai-agent-body {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ai-agent-body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+}
+
+
+
+
+
